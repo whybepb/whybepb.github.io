@@ -2,15 +2,15 @@
   <style>
     .bg { fill: #FBFAF8; }
     .tile { fill: #FBFAF8; stroke: #D9481F; }
-    .txt { fill: #1B1A17; }
+    .txt { fill: #1F2328; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #171614; }
-      .tile { fill: #171614; stroke: #F0642F; }
-      .txt { fill: #EDEBE6; }
+      .bg { fill: #181B1E; }
+      .tile { fill: #181B1E; stroke: #EF6334; }
+      .txt { fill: #E9E7E2; }
     }
   </style>
   <rect class="bg" width="64" height="64" />
   <rect class="tile" x="2.75" y="2.75" width="58.5" height="58.5" rx="6" stroke-width="1.5" />
-  <text class="txt" x="8" y="13" font-family="IBM Plex Mono, monospace" font-size="8">82</text>
+  <text class="txt" x="8" y="13" font-family="IBM Plex Sans, sans-serif" font-size="8">82</text>
   <text class="txt" x="32" y="43" font-family="IBM Plex Sans, sans-serif" font-size="31" font-weight="600" text-anchor="middle">Pb</text>
 </svg>

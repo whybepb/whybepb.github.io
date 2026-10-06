@@ -16,15 +16,17 @@ npm run build    # static output in dist/
 ## Layout
 
 ```
-src/pages/index.astro     the page (projects list lives at the top)
-src/pages/404.astro       not-found page
-src/layouts/Layout.astro  <head>, meta tags, structured data
-src/data/links.ts         contact links (header, footer, structured data)
-src/styles/global.css     colour tokens, light + dark
-public/                   favicon, og.png, robots.txt
+src/pages/index.astro              the page (projects list lives at the top)
+src/pages/404.astro                not-found page
+src/components/ElementTile.astro   the Pb periodic-table cell
+src/layouts/Layout.astro           <head>, meta tags, structured data
+src/data/links.ts                  email and profile links (header, structured data)
+src/styles/global.css              colour tokens (light + dark), two-column grid
+public/                            favicon, og.png, robots.txt
 ```
 
 ## Design
 
-Paper `#FBFAF8`, ink `#1B1A17`, red-lead accent `#D9481F`. IBM Plex Sans + IBM Plex Mono.
-The Pb tile is element 82, lead: my initials and the handle `whybepb`.
+Colours come from lead pigments: lead-white paper `#FBFAF8`, lead-grey ink `#1F2328`,
+red-lead accent `#D9481F`. One typeface, IBM Plex Sans, self-hosted at build time by
+Astro's font API. The Pb tile is element 82, lead: my initials and the handle `whybepb`.

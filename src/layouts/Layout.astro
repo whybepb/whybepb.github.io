@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { links } from '../data/links';
 
@@ -43,20 +44,15 @@ const person = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBFAF8" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171614" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181b1e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-plex" preload />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <main class="page-shell mx-auto w-full max-w-[42rem] px-6 py-12 sm:px-8 sm:py-16 lg:py-20">
+    <main class="mx-auto w-full max-w-[46rem] px-5 py-12 sm:px-8 sm:py-20">
       <slot />
     </main>
   </body>
