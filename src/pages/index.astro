@@ -1,20 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { links } from '../data/links';
 
 const projects = [
   {
     name: 'voice-flow',
-    href: 'https://github.com/whybepb/voice-flow',
+    links: [
+      { label: 'code', href: 'https://github.com/whybepb/voice-flow' },
+      { label: 'live', href: 'https://voice-flow-iota.vercel.app' },
+    ],
     description:
-      'Multi-tenant voice-agent platform: outbound call campaigns, realtime AI conversations over Twilio media streams, RAG over uploaded documents, and post-call summaries.',
-    stack: 'TypeScript · Express · Next.js · PostgreSQL + pgvector · OpenAI Realtime',
+      'Multi-tenant platform for AI voice agents. It runs outbound call campaigns, bridges Twilio media streams to a realtime model for live conversations, answers from uploaded documents with RAG, and writes a summary after each call. Each tenant brings its own credentials, encrypted at rest.',
+    stack: 'TypeScript · Express · Next.js · PostgreSQL + pgvector · OpenAI Realtime · Twilio',
   },
   {
-    name: 'TimeLens',
-    href: 'https://github.com/whybepb/TimeLens',
+    name: 'LLM CostGuard',
+    tag: 'team project',
+    links: [{ label: 'code', href: 'https://github.com/whybepb/llm-costguard' }],
     description:
-      'Focus and wellness app combining a Pomodoro timer, health metrics, and daily-goal tracking.',
-    stack: 'React Native · Expo · TypeScript',
+      'OpenAI-compatible gateway that cuts LLM spend with exact and semantic caching, context trimming, prompt compression, and eval-gated model routing. In an A/B run on a frozen request trace, it cut cost by 57.7% and kept 99.3% of answer quality.',
+    stack: 'Python · FastAPI · Qdrant · Prometheus',
+  },
+  {
+    name: 'fan-dial',
+    links: [{ label: 'code', href: 'https://github.com/whybepb/fan-dial' }],
+    description:
+      'macOS menu-bar app that sets fan speed with a rotary dial. It talks to the SMC through IOKit and works around the thermal-manager lock that M3 and M4 Macs put on fan writes.',
+    stack: 'Swift · SwiftUI · IOKit',
   },
 ];
 ---
@@ -24,23 +36,22 @@ const projects = [
     <header>
       <div
         class="relative mb-8 flex size-16 items-center justify-center rounded-md border-[1.5px] border-[var(--minium)]"
+        role="img"
         aria-label="Lead, element 82"
       >
-        <span class="absolute left-1.5 top-1 font-mono text-[9px] leading-none">82</span>
-        <span class="font-sans text-[2rem] font-semibold leading-none tracking-[-0.03em]">Pb</span>
-        <span class="absolute bottom-1 font-mono text-[8px] leading-none text-[var(--muted)]">lead</span>
+        <span class="absolute left-1.5 top-1 font-mono text-[9px] leading-none" aria-hidden="true">82</span>
+        <span class="font-sans text-[2rem] font-semibold leading-none tracking-[-0.03em]" aria-hidden="true">Pb</span>
+        <span class="absolute bottom-1 font-mono text-[8px] leading-none text-[var(--muted)]" aria-hidden="true">lead</span>
       </div>
 
       <h1 class="text-[2rem] font-semibold leading-tight tracking-[-0.02em]">
         Prathmesh Bhardwaj
       </h1>
       <p class="mt-5 max-w-[39rem] text-[1.05rem] leading-8 text-[var(--muted)]">
-        Backend engineer from Bangalore, India. I build APIs, realtime systems, and the occasional mobile app — and I like software that stays simple.
+        Backend engineer in Bangalore, India. I build APIs, realtime systems, and the plumbing behind AI products — and I like software that stays simple.
       </p>
       <nav class="mt-7 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs" aria-label="Contact links">
-        <a href="https://github.com/whybepb">GitHub</a>
-        <a href="mailto:whybepb@gmail.com">Email</a>
-        <a href="/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
       </nav>
     </header>
 
@@ -52,7 +63,7 @@ const projects = [
         WORK
       </h2>
       <p class="leading-7">
-        I'm a software engineer at Rocketium, the AI creative-automation platform that enterprise marketing teams use to produce campaign-ready images and videos at scale. I work on the backend — building and maintaining the services and APIs behind the platform, and keeping them fast, reliable, and secure.
+        I'm a software engineer at <a class="inline-link" href="https://rocketium.ai">Rocketium</a>, the AI creative-automation platform that enterprise marketing teams use to produce campaign-ready images and videos at scale. I work on the backend: the services and APIs behind the platform, and keeping them fast, reliable, and secure.
       </p>
     </section>
 
@@ -68,9 +79,21 @@ const projects = [
         {
           projects.map((project, index) => (
             <article class:list={['py-6', index === 0 ? 'pt-0' : 'border-t border-[var(--hairline)]']}>
-              <h3 class="font-mono text-sm font-medium">
-                <a href={project.href}>{project.name}</a>
-              </h3>
+              <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 class="font-mono text-sm font-medium">
+                  <a href={project.links[0].href}>{project.name}</a>
+                  {project.tag && (
+                    <span class="ml-2 font-normal text-[11px] text-[var(--muted)]">{project.tag}</span>
+                  )}
+                </h3>
+                <p class="flex gap-4 font-mono text-[11px] text-[var(--muted)]">
+                  {project.links.map((link) => (
+                    <a href={link.href} aria-label={`${project.name} ${link.label}`}>
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </p>
+              </div>
               <p class="mt-3 leading-7">{project.description}</p>
               <p class="mt-3 font-mono text-[11px] leading-5 text-[var(--muted)]">
                 {project.stack}
@@ -90,11 +113,9 @@ const projects = [
         whybepb — Pb is my initials, and element 82: lead. That's the whole story.
       </p>
       <div class="mt-5 flex flex-col gap-3 font-mono text-xs sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Prathmesh Bhardwaj</p>
+        <p>© {new Date().getFullYear()} Prathmesh Bhardwaj</p>
         <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Footer links">
-          <a href="https://github.com/whybepb">GitHub</a>
-          <a href="mailto:whybepb@gmail.com">Email</a>
-          <a href="/resume.pdf" target="_blank" rel="noreferrer">Resume</a>
+          {links.map((link) => <a href={link.href}>{link.label}</a>)}
         </nav>
       </div>
     </footer>
