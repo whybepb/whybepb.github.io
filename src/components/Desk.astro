@@ -68,6 +68,7 @@ const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
         <path d="M84 63h4v4h5v3h14v-3h5v-4h4v5h-3v3h-4v3H91v-3h-4v-3h-3z"/>
       </g>
       <path class="heart" d="M79 48h4v-4h12v4h4v4h2v-4h4v-4h12v4h4v13h-4v4h-4v4h-4v4h-5v4h-8v-4h-5v-4h-4v-4h-4v-4h-4z"/>
+      <path class="play" d="M90 43h4v2h4v3h4v2h4v3h4v2h4v2h3v4h-3v2h-4v2h-4v3h-4v2h-4v3h-4v2h-4z"/>
       <path class="cost" d="M78 46h44v9H78zM78 63h11v9H78z"/>
       <g class="voice">
         {levels.map((h,i) => <rect x={75+i*4} y={59-(h-1)/2} width="2" height={h}/>)}
@@ -108,6 +109,7 @@ const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
       <use href="#spark" transform="translate(184 16) scale(.7)"/>
     </g>
   </svg>
+  <span class="sr-only" aria-live="polite"></span>
 </button>
 
 <style>
@@ -119,7 +121,7 @@ const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
   .display { filter: drop-shadow(0 0 3px #ff702c55); }
   .display > :not(.face) { display: none; }
   [data-display] .face { display: none; }
-  [data-display="heart"] .heart, [data-display="cost"] .cost,
+  [data-display="play"] .play, [data-display="heart"] .heart, [data-display="cost"] .cost,
   [data-display="voice"] .voice, [data-display="fan"] .fan { display: inline; }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -138,6 +140,8 @@ const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
 <script>
   const desk = document.querySelector<HTMLButtonElement>('.desk')!;
   const displays = ['', 'heart', 'cost', 'voice', 'fan'];
+  const captions = ['Smiling face', 'Heart', 'Cost comparison', 'Voice waveform', 'Fan'];
+  const caption = desk.querySelector('.sr-only')!;
   let current = 0;
   function show(display = displays[current]) {
     if (display) desk.dataset.display = display;
@@ -148,20 +152,21 @@ const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
   desk.addEventListener('click', () => {
     current = (current + 1) % displays.length;
     show();
+    caption.textContent = captions[current];
   });
   function restoreFocus() {
-    const focused = document.activeElement?.closest<HTMLElement>('[data-project]');
-    show(focused?.dataset.project);
+    const focused = document.activeElement?.closest<HTMLElement>('[data-preview]');
+    show(focused?.dataset.preview);
   }
-  document.querySelectorAll<HTMLElement>('[data-project]').forEach(project => {
+  document.querySelectorAll<HTMLElement>('[data-preview]').forEach(project => {
     // Moving focus can scroll a different project under a stationary pointer.
     project.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse' && desk.dataset.display !== project.dataset.project) {
-        show(project.dataset.project);
+      if (e.pointerType === 'mouse' && desk.dataset.display !== project.dataset.preview) {
+        show(project.dataset.preview);
       }
     });
     project.addEventListener('pointerleave', restoreFocus);
-    project.addEventListener('focusin', () => show(project.dataset.project));
+    project.addEventListener('focusin', () => show(project.dataset.preview));
     project.addEventListener('focusout', () => show());
   });
 </script>

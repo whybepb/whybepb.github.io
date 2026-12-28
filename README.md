@@ -20,6 +20,9 @@ build time. The theme follows the system color scheme.
 The project links and native disclosures work without JavaScript. Small scripts
 add the Bangalore clock, copy button and interactive screen. Select the computer
 to change its display or focus a project to preview it. Motion is optional.
+Expanding a project updates the URL so you can share a direct link to it.
+The small [JioHotstar site icon](https://secure-media.hotstar.com/web-assets/prod/jv-jhs_favicon.ico)
+is stored locally as `public/jiohotstar.png` (the original 64 px PNG).
 
 ## Layout
 
