@@ -143,17 +143,8 @@ summary strong { display: inline-flex; align-items: center; font-weight: 600; fo
 details[open] .chevron { transform: rotate(180deg); }
 .description, .stack { display: block; color: var(--muted); margin-top: .15rem; font-size: 1rem; letter-spacing: -.012em; }
 .action { position: absolute; right: 0; top: 1.85rem; }
-.info { container-type: inline-size; padding: 0 0 1.125rem 4.5rem; max-width: 44rem; line-height: 1.6; }
+.info { padding: 0 0 1.125rem 4.5rem; max-width: 44rem; line-height: 1.6; }
 .stack { overflow-wrap: anywhere; font-size: .9rem; margin-top: .75rem; }
-.info table { overflow-wrap: anywhere; width: 100%; margin-block: 1rem; font-variant-numeric: tabular-nums; font-size: .9375rem; }
-.info th, .info td { padding: .45rem 0; text-align: right; border-bottom: 1px solid var(--rule); }
-.info th { font-weight: 500; }
-.info thead th { font-size: .8125rem; color: var(--muted); }
-.info th:first-child { text-align: left; }
-.info td:nth-child(2) { width: 44%; }
-.bar { display: inline-block; height: .5rem; width: calc(100% - 5.5rem); margin-right: 1rem; background: var(--rule); vertical-align: .05em; }
-.bar::before { display: block; content: ''; height: 100%; background: var(--muted); }
-tr:last-child .bar::before { width: 24.5%; background: var(--accent); }
 footer { flex-wrap: wrap; color: var(--muted); font-size: .875rem; margin-top: 2.5rem; }
 .email { position: relative; color: var(--ink); font-weight: 500; }
 .email a { display: flex; align-items: center; min-height: 44px; }
@@ -185,10 +176,6 @@ footer { flex-wrap: wrap; color: var(--muted); font-size: .875rem; margin-top: 2
   footer { flex-direction: column; align-items: start; margin-top: 1.5rem; }
 }
 @media (max-width: 33rem) {
-  .bar { display: none; }
-  .info table { font-size: .8125rem; }
-  .info thead th { font-size: .75rem; }
-  .info td:nth-child(2) { width: auto; }
   .info { padding-left: 0; }
   details[open] + .action { margin-left: 0; }
 }
@@ -198,16 +185,6 @@ footer { flex-wrap: wrap; color: var(--muted); font-size: .875rem; margin-top: 2
   .experience { font-size: .875rem; }
   .contact svg { display: none; }
   .desk { max-width: 13rem; }
-}
-/* At large text sizes, keep each price and score beside its label. */
-@container (width < 17rem) {
-  .info thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .info table, .info tbody, .info tr, .info tbody th { display: block; }
-  .info tbody th { padding-block: .5rem .15rem; font-weight: 600; }
-  .info td:nth-child(2) { width: 100%; }
-  .info td { display: flex; justify-content: space-between; gap: .2em; padding-block: .15rem; }
-  .info td::before { content: attr(data-label); color: var(--muted); text-align: left; font-size: .88em; }
-  .bar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }

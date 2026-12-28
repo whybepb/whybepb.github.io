@@ -27,7 +27,7 @@ is stored locally as `public/jiohotstar.png` (the original 64 px PNG).
 ## Layout
 
 ```
-src/pages/index.astro              introduction, projects and benchmark data
+src/pages/index.astro              introduction and projects
 src/pages/404.astro                not-found page
 src/components/ElementTile.astro   Pb periodic-table cell
 src/components/Desk.astro          inline SVG computer and display controls

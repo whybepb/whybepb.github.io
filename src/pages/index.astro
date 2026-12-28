@@ -7,17 +7,6 @@ import { email, links } from '../data/links';
 
 const projects = [
   {
-    id: 'cost',
-    slug: 'llm-costguard',
-    name: 'LLM CostGuard',
-    summary: 'LLM costs fell 75.5% across 40 test queries.',
-    action: 'Benchmark',
-    href: 'https://github.com/whybepb/llm-costguard#results',
-    code: 'https://github.com/whybepb/llm-costguard',
-    description: 'Our team built a gateway that reuses answers and sends the model only the relevant parts of a support policy. We tested it on 40 questions we kept out of tuning.',
-    stack: 'Python, FastAPI, Qdrant, Prometheus',
-  },
-  {
     id: 'voice',
     slug: 'voiceflow',
     name: 'VoiceFlow',
@@ -91,20 +80,6 @@ const projects = [
           </summary>
           <div class="info">
             <p>{project.description}</p>
-            {project.id === 'cost' && (
-              <>
-                <table aria-label="Results for 40 held-out customer support questions">
-                  <thead>
-                    <tr><th>Setup</th><th>Cost per query</th><th>Fully correct</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Baseline</th><td data-label="Cost per query"><span class="bar"></span>$0.0139</td><td data-label="Fully correct">39 / 40</td></tr>
-                    <tr><th scope="row">CostGuard</th><td data-label="Cost per query"><span class="bar"></span>$0.0034</td><td data-label="Fully correct">35 / 40</td></tr>
-                  </tbody>
-                </table>
-                <p>The lower cost came with a tradeoff. The model grader marked five of our answers partially correct, compared with one for the baseline.</p>
-              </>
-            )}
             <p class="stack">{project.stack}</p>
             {project.code && <a class="out" href={project.code} aria-label={`View ${project.name} source code`}>Source code</a>}
           </div>
