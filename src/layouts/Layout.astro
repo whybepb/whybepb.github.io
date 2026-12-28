@@ -9,7 +9,7 @@ export interface Props {
 
 const { title } = Astro.props;
 const description =
-  'Prathmesh Bhardwaj — backend engineer in Bangalore, India. APIs, realtime systems, and the plumbing behind AI products.';
+  'Prathmesh Bhardwaj — backend engineer at JioHotstar in Bangalore, India. Explore my work on LLM costs, real-time voice agents and macOS tools.';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
 const person = {
@@ -19,7 +19,7 @@ const person = {
   alternateName: 'whybepb',
   url: Astro.site?.href,
   jobTitle: 'Backend Engineer',
-  worksFor: { '@type': 'Organization', name: 'Rocketium', url: 'https://rocketium.ai' },
+  worksFor: { '@type': 'Organization', name: 'JioHotstar', url: 'https://www.hotstar.com/in' },
   address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
   sameAs: links.filter((link) => link.href.startsWith('https://')).map((link) => link.href),
 };

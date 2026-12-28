@@ -5,11 +5,20 @@ import { email, links } from '../data/links';
 
 const projects = [
   {
+    name: 'LLM CostGuard',
+    summary: '75.5% lower cost across 40 queries',
+    icon: 'M12 2 21 6v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6',
+    note: 'Team project',
+    links: [{ label: 'Code', href: 'https://github.com/whybepb/llm-costguard' }],
+    description:
+      'We built a gateway that reuses answers and sends the model only the relevant parts of support policies. On 40 held-out questions, average cost fell from $0.0139 to $0.0034. The model grader scored 35 answers fully correct and 5 partially correct, compared with 39 fully correct and 1 partial for the baseline.',
+    stack: 'Python, FastAPI, Qdrant, Prometheus',
+  },
+  {
     name: 'VoiceFlow',
-    summary: 'AI voice agents for outbound calls',
+    summary: 'Voice agents that book appointments',
     icon: 'M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 10v4',
     links: [
-      { label: 'Code', href: 'https://github.com/whybepb/voice-flow' },
       { label: 'Live demo', href: 'https://voice-flow-iota.vercel.app' },
     ],
     description:
@@ -17,20 +26,13 @@ const projects = [
     stack: 'TypeScript, Express, Next.js, PostgreSQL with pgvector, OpenAI Realtime, Twilio',
   },
   {
-    name: 'LLM CostGuard',
-    summary: 'A gateway for reducing LLM API costs',
-    icon: 'M12 2 21 6v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6',
-    note: 'Team project',
-    links: [{ label: 'Code', href: 'https://github.com/whybepb/llm-costguard' }],
-    description:
-      'OpenAI-compatible gateway that cuts LLM spend with exact and semantic caching, context trimming, prompt compression, and eval-gated model routing. In an A/B run on a frozen request trace, it cut cost by 57.7% and kept 99.3% of answer quality.',
-    stack: 'Python, FastAPI, Qdrant, Prometheus',
-  },
-  {
     name: 'FanDial',
-    summary: 'Fan speed control for macOS',
+    summary: 'A menu bar dial for Mac fan speed',
     icon: 'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10 11C4 1 17 0 15 5L13 10 M13 10C23 4 24 17 19 15L14 13 M14 13C20 23 7 24 9 19L11 14 M11 14C1 20 0 7 5 9L10 11',
-    links: [{ label: 'Code', href: 'https://github.com/whybepb/fan-dial' }],
+    links: [
+      { label: 'Try the dial', href: 'https://whybepb.site/fan-dial/' },
+      { label: 'Code', href: 'https://github.com/whybepb/fan-dial' },
+    ],
     description:
       'macOS menu-bar app that sets fan speed with a rotary dial. It talks to the SMC through IOKit and works around the thermal-manager lock that M3 and M4 Macs put on fan writes.',
     stack: 'Swift, SwiftUI, IOKit',
@@ -50,8 +52,8 @@ const projects = [
   <section class="intro">
     <h1>Prathmesh Bhardwaj<span>.</span></h1>
     <p>
-      I’m a backend engineer at <a href="https://rocketium.ai">Rocketium</a> in Bangalore, India.
-      I build APIs and real-time systems for AI products.
+      Backend engineer at <a href="https://www.hotstar.com/in">JioHotstar</a> in Bangalore.
+      <br />Outside work, I build voice agents, test ways to cut AI costs, and tinker with Mac hardware.
     </p>
   </section>
 
