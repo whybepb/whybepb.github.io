@@ -1,85 +1,31 @@
----
-// Periodic-table cell for lead. Pb is also my initials.
-export interface Props {
-  size?: 'lg' | 'sm';
-}
-
-const { size = 'lg' } = Astro.props;
----
-
-<div class:list={['element-tile', size]} role="img" aria-label="Lead: element 82, symbol Pb">
-  <span class="number" aria-hidden="true">82</span>
-  {size === 'lg' && <span class="mass" aria-hidden="true">207.2</span>}
-  <span class="symbol" aria-hidden="true">Pb</span>
-  {size === 'lg' && <span class="name" aria-hidden="true">Lead</span>}
-</div>
+<span class="tile" role="img" aria-label="Pb, my initials and the symbol for lead, element 82">
+  <sup>82</sup>Pb
+</span>
 
 <style>
-  .element-tile {
+  .tile {
+    display: inline-flex;
     position: relative;
-    display: grid;
-    place-items: center;
-    border: 1.5px solid var(--minium);
-    border-radius: 6px;
-    font-variant-numeric: tabular-nums;
-    animation: light-up 900ms ease-out 250ms both;
+    align-items: end;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--accent);
+    color: #211d19;
+    border-radius: 7px;
+    font-size: 1.625rem;
+    letter-spacing: -.07em;
+    line-height: 1;
+    padding: 0 1px 4px 0;
+    font-weight: 700;
   }
-
-  .lg {
-    width: 6rem;
-    height: 6rem;
-  }
-
-  .sm {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 4px;
-  }
-
-  .number,
-  .mass,
-  .name {
+  sup {
     position: absolute;
-    font-size: 0.6875rem;
+    top: 4px;
+    left: 5px;
+    font-family: var(--mono);
+    font-size: 9px;
     line-height: 1;
-  }
-
-  .number {
-    top: 0.5rem;
-    left: 0.5rem;
-  }
-
-  .sm .number {
-    top: 0.3rem;
-    left: 0.3rem;
-    font-size: 0.5rem;
-  }
-
-  .mass {
-    top: 0.5rem;
-    right: 0.5rem;
-    color: var(--muted);
-  }
-
-  .name {
-    bottom: 0.5rem;
-    color: var(--muted);
-  }
-
-  .symbol {
-    font-size: 2.5rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-
-  .sm .symbol {
-    font-size: 1.375rem;
-  }
-
-  @keyframes light-up {
-    from {
-      border-color: var(--rule);
-    }
+    letter-spacing: -.05em;
   }
 </style>

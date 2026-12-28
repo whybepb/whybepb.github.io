@@ -1,0 +1,167 @@
+---
+// The case, keys and display share one pixel grid. Make repeated marks at build time.
+const keys = [14, 14, 13, 13, 12].map((count, row) =>
+  Array.from({length: count}, (_, i) => {
+    const x = 57 - row * 2 + i * 6 + (row > 1 ? 2 : 0);
+    const y = 124 + row * 3;
+    return row === 4 && i > 2 && i < 10 ? '' : 'M' + x + ' ' + y + 'h' + (row === 4 && i === 2 ? 46 : 4) + 'v2H' + x + 'Z';
+  }).join('')
+).join('');
+const levels = [3, 7, 13, 7, 21, 31, 15, 5, 9, 17, 25, 11, 5];
+---
+<button type="button" class="desk" aria-label="Change the pixel computer’s display" disabled>
+  <svg viewBox="0 0 216 154" fill="#302c27" shape-rendering="crispEdges" aria-hidden="true">
+    <defs>
+      <pattern id="dither" patternUnits="userSpaceOnUse" width="4" height="4">
+        <path d="M0 0h1v1H0zM2 2h1v1H2z" fill="var(--dots)"/>
+      </pattern>
+      <pattern id="scan" width="1" height="3" patternUnits="userSpaceOnUse">
+        <path d="M0 0h1v1H0z" fill="#000" opacity=".14"/>
+      </pattern>
+      <path id="spark" d="M-1-6h2v4h1v1h4v2H2v1H1v4h-2V2h-1V1h-4v-2h4v-1h1z"/>
+    </defs>
+    <!-- Ground and cables -->
+    <g class="ground">
+      <path fill="url(#dither)" d="M4 126l50-27h157l-41 23h33l-39 24H26l29-17H4z"/>
+      <path fill="currentColor" opacity=".32" d="M10 122l15-7h21l28-14h134l-45 23H48l-5 3H10zM32 143l26-14h112l-30 17H32zM142 142l13-8h21l-14 10h-20z"/>
+    </g>
+    <path fill="none" stroke="var(--cable)" stroke-width="2" d="M76 98H48v-2H38v-2H27v2h-5v3h-2v4m128-3h29v7h9v2h5v3h3v5h-3v2h-5v2h-12v2h-4v5M65 113H53v3h-3v4h3v2h9v6"/>
+    <!-- Terracotta pot and leaves -->
+    <g>
+      <path d="M170 76h35v10h-3v11h-2v6h-3v2h-20v-2h-3v-6h-2V86h-2z"/>
+      <path fill="#b74f2d" d="M174 84h26v12h-2v5h-2v2h-18v-2h-2v-5h-2z"/>
+      <path fill="#ed7746" d="M175 88h17v9h-2v5h-12v-2h-2v-5h-1z"/>
+      <path fill="#ffa96a" d="M177 88h3v8h-3z"/>
+      <path fill="#f8884e" d="M172 78h31v6h-31z"/>
+      <path fill="#ffbd81" d="M172 78h21v2h-21z"/>
+      <path fill="#c6542a" d="M195 80h8v4h-8z"/>
+      <path d="M179 76v-4h-8v-3h-4v-4h-3V53h9v2h4v3h3v-5h-2V43h2v-6h4v-5h4v4h3v5h2v10h-2v6h3v-5h4v-3h4v-3h8v12h-3v4h-4v3h-5v3h6v-2h8v5h-4v3h-6v3h-6v2h-17z"/>
+      <path fill="#457451" d="M183 76v-6h-11v-3h-3v-4h-3v-8h6v2h4v3h3v4h4v5h2V57h-3v-6h-2v-8h2v-5h4v-2h1v3h2v5h2v6h-2v6h-2v16h3v-9h2v-4h4v-6h4v-2h4v-3h4v9h-3v4h-4v2h-5v3h-3v6h4v-2h7v-2h5v2h-4v2h-5v3h-6v2h-11z"/>
+      <path fill="#78a958" d="M166 55h6v2h4v4h3v4h-4v-3h-4v-3h-5zM181 43h2v-5h3v-2h1v6h-2v11h-2v-4h-2zM194 59h3v-6h4v-2h3v-3h4v4h-4v3h-4v4h-3v2h-3zM199 71h5v-2h4v2h-4v2h-5z"/>
+      <path fill="#b4ce72" d="M183 39h2v5h-2zM199 54h4v2h-4zM168 57h3v2h-3z"/>
+    </g>
+    <!-- Computer feet and outer case -->
+    <path d="M59 112h86l18-9v7l-20 10H59z"/>
+    <path fill="#978d80" d="M62 115h80v3H62z"/>
+    <path d="M54 22h2v-3h3L81 8h80v2h4v3h2v87h-2v4l-22 11h-3v2H59v-2h-3v-2h-2z"/>
+    <path fill="#e4d9c4" d="M60 21L82 10h78v2h3v3h2v83l-24 13H60z"/>
+    <path fill="#fff9e8" d="M60 21l22-11h76l-18 11z"/>
+    <path fill="#cabfae" d="M73 19l15-7h65l-15 7z"/>
+    <path fill="#9f9281" d="M144 23l20-10v86h-2v4l-20 10z"/>
+    <path fill="#baad99" d="M146 23l18-9v52l-18 9z"/>
+    <path fill="url(#dither)" opacity=".32" d="M146 75l18-9v12l-18 9z"/>
+    <path fill="#60584b" d="M149 25l12-6v2l-12 6zM149 29l12-6v2l-12 6zM149 33l12-6v2l-12 6zM149 37l12-6v2l-12 6zM149 41l12-6v2l-12 6zM148 87l13-6v2l-13 6zM148 91l13-6v2l-13 6zM148 95l13-6v2l-13 6zM148 99l13-6v2l-13 6z"/>
+    <path fill="#827968" d="M140 19h4v2h2v90h-2v2h-4z"/>
+    <path fill="#fff9e9" d="M56 23h2v-2h2v-2h78v2h4v2h2v86h-2v4h-2v2H60v-2h-2v-2h-2z"/>
+    <path fill="#e3dbc9" d="M59 24h2v-2h78v2h3v86h-2v3H61v-2h-2z"/>
+    <path fill="#c5bba8" d="M140 24h2v86h-2v3H60v-3h78v-2h2z"/>
+    <!-- Recessed glass -->
+    <path fill="#fff9e8" d="M62 31h3v-4h70v3h3v60h-3v3H65v-3h-3z"/>
+    <path fill="#8f8576" d="M62 30h3v-3h70v3h3v57h-3v3H65v-3h-3z"/>
+    <path fill="#bfb5a2" d="M64 34h2v-3h69v-1h3v56h-3v3H66v-3h-2z"/>
+    <path fill="#151714" d="M66 36h2v-3h4v-2h56v2h4v3h2v46h-2v2h-4v2H72v-2h-4v-2h-2z"/>
+    <path fill="#292d29" d="M68 40h2v-4h5v-2h50v2h5v4h2v39h-2v3h-5v2H75v-2h-5v-3h-2z"/>
+    <path fill="#40433d" d="M71 40h2v-2h4v-2h15v2H79v2h-4v3h-2v8h-2z"/>
+    <g fill="#ff793a" class="display">
+      <g class="face">
+        <path class="eyes" d="M86 46h6v12h-6zM108 46h6v12h-6z"/>
+        <path d="M84 63h4v4h5v3h14v-3h5v-4h4v5h-3v3h-4v3H91v-3h-4v-3h-3z"/>
+      </g>
+      <path class="heart" d="M79 48h4v-4h12v4h4v4h2v-4h4v-4h12v4h4v13h-4v4h-4v4h-4v4h-5v4h-8v-4h-5v-4h-4v-4h-4v-4h-4z"/>
+      <path class="cost" d="M78 46h44v9H78zM78 63h11v9H78z"/>
+      <g class="voice">
+        {levels.map((h,i) => <rect x={75+i*4} y={59-(h-1)/2} width="2" height={h}/>)}
+      </g>
+      <g class="fan">
+        {[0,90,180,270].map(r => <path transform={`rotate(${r} 100 59)`} d="M97 53h-3v-4h-4v-6h3v-3h11v3h2v4h-3v6z"/>)}
+        <path d="M97 56h6v6h-6z"/>
+      </g>
+    </g>
+    <path fill="url(#scan)" d="M69 38h62v42H69z"/>
+    <!-- Drive, indicator and badge -->
+    <path fill="#fff5dd" d="M99 98h37v5H99zM65 97h9v9h-9z"/>
+    <path d="M99 97h37v4H99zM65 96h9v8h-9z"/>
+    <path fill="#f9682c" d="M66 97h7v6h-7zM128 104h6v2h-6z"/>
+    <path fill="#fff8dd" d="M67 98h3v2h-3z"/>
+    <!-- Coffee -->
+    <path d="M22 99h3v-2h17v2h3v19h-2v3h-3v2H26v-2h-3v-4h-6v-2h-3v-10h2v-2h6zm0 8h-4v6h4z" fill-rule="evenodd"/>
+    <path fill="#ff642b" d="M24 101h19v16h-2v2h-2v2H27v-2h-2v-3h-1zM16 105h6v1h-5v8h5v1h-6z"/>
+    <path fill="#b03f1c" d="M39 103h4v14h-2v2h-2v2H28v-2h9v-2h2z"/>
+    <path fill="#ffb16e" d="M24 100h19v3H24zM26 105h2v9h-2z"/>
+    <path d="M26 99h15v2H26z"/>
+    <path class="steam" fill="currentColor" opacity=".42" d="M29 93v-5h-2v-6h2v-4h2v5h-2v4h2v6zM36 92v-4h-2v-6h2v-5h2v6h-2v4h2v5z"/>
+    <!-- Keyboard -->
+    <path d="M54 121h91v7l-11 16H39v-6z"/>
+    <path fill="#a49989" d="M43 139h89l11-15v4l-10 14H42z"/>
+    <path fill="#f8f0db" d="M55 123h88l-11 16H41z"/>
+    <path fill="#cec5b3" d="M56 124h84l-10 14H44z"/>
+    <path fill="#60594f" d={keys}/>
+    <path fill="#f65b24" d="M57 124h4v2h-4zM126 133h5v2h-5z"/>
+    <!-- Mouse -->
+    <path d="M162 126h12v2h3v7h-2v3h-2v3h-3v2h-16v-2h-2v-6h2v-3h3v-3h3v-2h2z"/>
+    <path fill="#b4aa99" d="M163 128h10v2h2v5h-2v3h-2v2h-3v1h-13v-4z"/>
+    <path fill="#f7efdc" d="M162 128h10l-6 10h-12v-3h2v-2h2v-2h2z"/>
+    <path fill="#756b5c" d="M166 128h2l-4 6h-2z"/>
+    <g fill="var(--accent)">
+      <use href="#spark" x="35" y="46"/>
+      <use href="#spark" transform="translate(18 64) scale(.52)"/>
+      <use href="#spark" transform="translate(184 16) scale(.7)"/>
+    </g>
+  </svg>
+</button>
+
+<style>
+  .desk { width: 100%; color: var(--ink); touch-action: manipulation; }
+  .desk:enabled { cursor: pointer; }
+  .desk svg { width: 100%; transition: transform .18s ease-out; }
+  .desk:active svg { transform: translateY(2px); }
+  .ground { color: var(--shadow); }
+  .display { filter: drop-shadow(0 0 3px #ff702c55); }
+  .display > :not(.face) { display: none; }
+  [data-display] .face { display: none; }
+  [data-display="heart"] .heart, [data-display="cost"] .cost,
+  [data-display="voice"] .voice, [data-display="fan"] .fan { display: inline; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .eyes { transform-origin: 100px 54px; animation: blink 4s steps(1) 1; }
+    .steam { animation: rise 2s steps(4) 2; }
+    .voice rect { transform-origin: 100px 59px; animation: talk .65s steps(4) 5; }
+    .voice rect:nth-child(even) { animation-delay: -.3s; }
+    .fan { transform-origin: 100px 59px; animation: spin 2s steps(24) 2; }
+  }
+  @keyframes blink { 58% { transform: scaleY(.2); } 62% { transform: none; } }
+  @keyframes rise { 50% { transform: translateY(-4px); opacity: .17; } }
+  @keyframes talk { 50% { transform: scaleY(.32); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  const desk = document.querySelector<HTMLButtonElement>('.desk')!;
+  const displays = ['', 'heart', 'cost', 'voice', 'fan'];
+  let current = 0;
+  function show(display = displays[current]) {
+    if (display) desk.dataset.display = display;
+    else delete desk.dataset.display;
+  }
+  desk.disabled = false;
+  desk.title = 'Change display';
+  desk.addEventListener('click', () => {
+    current = (current + 1) % displays.length;
+    show();
+  });
+  function restoreFocus() {
+    const focused = document.activeElement?.closest<HTMLElement>('[data-project]');
+    show(focused?.dataset.project);
+  }
+  document.querySelectorAll<HTMLElement>('[data-project]').forEach(project => {
+    // Moving focus can scroll a different project under a stationary pointer.
+    project.addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse' && desk.dataset.display !== project.dataset.project) {
+        show(project.dataset.project);
+      }
+    });
+    project.addEventListener('pointerleave', restoreFocus);
+    project.addEventListener('focusin', () => show(project.dataset.project));
+    project.addEventListener('focusout', () => show());
+  });
+</script>

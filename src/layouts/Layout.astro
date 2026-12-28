@@ -38,21 +38,22 @@ const person = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Prathmesh Bhardwaj, backend engineer, alongside a smiling pixel-art computer" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf8" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181b1e" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f5" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191a18" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <Font cssVariable="--font-plex" preload />
+    <Font cssVariable="--font-geist" preload />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <main class="mx-auto w-full max-w-[46rem] px-5 py-8 sm:px-8 sm:py-12">
+    <main>
       <slot />
     </main>
   </body>

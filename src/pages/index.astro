@@ -1,97 +1,155 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ElementTile from '../components/ElementTile.astro';
+import Desk from '../components/Desk.astro';
+import ProjectIcon from '../components/ProjectIcon.astro';
 import { email, links } from '../data/links';
 
 const projects = [
   {
+    id: 'cost',
     name: 'LLM CostGuard',
-    summary: '75.5% lower cost across 40 queries',
-    icon: 'M12 2 21 6v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6',
-    note: 'Team project',
-    links: [{ label: 'Code', href: 'https://github.com/whybepb/llm-costguard' }],
-    description:
-      'We built a gateway that reuses answers and sends the model only the relevant parts of support policies. On 40 held-out questions, average cost fell from $0.0139 to $0.0034. The model grader scored 35 answers fully correct and 5 partially correct, compared with 39 fully correct and 1 partial for the baseline.',
+    summary: 'LLM costs fell 75.5% across 40 test queries.',
+    action: 'Benchmark',
+    href: 'https://github.com/whybepb/llm-costguard#results',
+    code: 'https://github.com/whybepb/llm-costguard',
+    description: 'Our team built a gateway that reuses answers and sends the model only the relevant parts of a support policy. We tested it on 40 questions we kept out of tuning.',
     stack: 'Python, FastAPI, Qdrant, Prometheus',
   },
   {
+    id: 'voice',
     name: 'VoiceFlow',
-    summary: 'Voice agents that book appointments',
-    icon: 'M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 10v4',
-    links: [
-      { label: 'Live demo', href: 'https://voice-flow-iota.vercel.app' },
-    ],
-    description:
-      'Multi-tenant platform for AI voice agents. It runs outbound call campaigns, bridges Twilio media streams to a realtime model for live conversations, answers from uploaded documents with RAG, and writes a summary after each call. Each tenant brings its own credentials, encrypted at rest.',
-    stack: 'TypeScript, Express, Next.js, PostgreSQL with pgvector, OpenAI Realtime, Twilio',
+    summary: 'Voice agents that book appointments.',
+    action: 'Live demo',
+    href: 'https://voice-flow-iota.vercel.app',
+    description: 'VoiceFlow connects Twilio calls to a real-time voice model. Each agent can answer questions from a company’s own documents and write a summary after the call. Each company uses its own credentials, encrypted at rest.',
+    stack: 'TypeScript, Express, Next.js, PostgreSQL, pgvector, OpenAI Realtime, Twilio',
   },
   {
+    id: 'fan',
     name: 'FanDial',
-    summary: 'A menu bar dial for Mac fan speed',
-    icon: 'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10 11C4 1 17 0 15 5L13 10 M13 10C23 4 24 17 19 15L14 13 M14 13C20 23 7 24 9 19L11 14 M11 14C1 20 0 7 5 9L10 11',
-    links: [
-      { label: 'Try the dial', href: 'https://whybepb.site/fan-dial/' },
-      { label: 'Code', href: 'https://github.com/whybepb/fan-dial' },
-    ],
-    description:
-      'macOS menu-bar app that sets fan speed with a rotary dial. It talks to the SMC through IOKit and works around the thermal-manager lock that M3 and M4 Macs put on fan writes.',
+    summary: 'Control Mac fan speed from the menu bar.',
+    action: 'Try the dial',
+    href: 'https://whybepb.site/fan-dial/',
+    code: 'https://github.com/whybepb/fan-dial',
+    description: 'FanDial talks directly to the Mac’s system management controller through IOKit. Turn the virtual knob in the browser demo to see how the controls work without installing the app or changing your fan speed.',
     stack: 'Swift, SwiftUI, IOKit',
   },
 ];
 ---
-
 <Layout title="Prathmesh Bhardwaj — Backend Engineer">
-  <header class="flex items-center justify-between">
-    <ElementTile size="sm" />
+  <header class="top">
+    <div class="brand">
+      <ElementTile />
+      <span>whybepb</span>
+    </div>
     <nav aria-label="Contact">
-      {links.map(link => <a href={link.href}>{link.label}</a>)}
-      <a href={`mailto:${email}`}>Email</a>
+      {links.map(link => <a class="out" href={link.href}>{link.label}</a>)}
+      <a class="contact" href={`mailto:${email}`}>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        Email me
+      </a>
     </nav>
   </header>
 
-  <section class="intro">
-    <h1>Prathmesh Bhardwaj<span>.</span></h1>
-    <p>
-      Backend engineer on <a href="https://www.hotstar.com/in">JioHotstar</a>’s International team.
-      <br />Outside work, I build voice agents, test ways to cut AI costs, and tinker with Mac hardware.
-    </p>
+  <section class="intro" aria-labelledby="name">
+    <div class="bio">
+      <div class="local">
+        <span aria-hidden="true" class="sun"></span>
+        Bangalore, IN <time></time>
+      </div>
+      <h1 id="name">Prathmesh<br />Bhardwaj<span>.</span></h1>
+      <p>Backend engineer on <a href="https://www.hotstar.com/in">JioHotstar</a>’s International&nbsp;team.
+        Previously at <a href="https://rocketium.ai">Rocketium</a>.</p>
+    </div>
+    <Desk />
   </section>
 
   <section aria-labelledby="projects-heading">
     <div class="section-head">
       <h2 id="projects-heading">Selected projects</h2>
-      <a href="https://github.com/whybepb?tab=repositories">All projects</a>
+      <a class="out" href="https://github.com/whybepb?tab=repositories">All projects</a>
     </div>
     {projects.map(project => (
-      <details>
-        <summary>
-          <span class="icon">
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d={project.icon} />
-            </svg>
-          </span>
-          <span>
-            <strong>{project.name}</strong>
-            <span class="description">{project.summary}</span>
-          </span>
-          <span class="toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="info">
-          <p>{project.note && <strong>{project.note}. </strong>}{project.description}</p>
-          <p class="stack">{project.stack}</p>
-          <div class="flex gap-6">
-            {project.links.map(link => (
-              <a href={link.href} aria-label={`${project.name}: ${link.label}`}>{link.label}</a>
-            ))}
+      <article data-project={project.id}>
+        <details>
+          <summary>
+            <ProjectIcon project={project.id} />
+            <span>
+              <strong>{project.name}<svg class="chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 6 4 4 4-4"/></svg></strong>
+              <span class="description">{project.summary}</span>
+            </span>
+          </summary>
+          <div class="info">
+            <p>{project.description}</p>
+            {project.id === 'cost' && (
+              <>
+                <table aria-label="Results for 40 held-out customer support questions">
+                  <thead>
+                    <tr><th>Setup</th><th>Cost per query</th><th>Fully correct</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Baseline</th><td><span class="bar"></span>$0.0139</td><td>39 / 40</td></tr>
+                    <tr><th scope="row">CostGuard</th><td><span class="bar"></span>$0.0034</td><td>35 / 40</td></tr>
+                  </tbody>
+                </table>
+                <p>The lower cost came with a tradeoff. The model grader marked five of our answers partially correct, compared with one for the baseline.</p>
+              </>
+            )}
+            <p class="stack">{project.stack}</p>
+            {project.code && <a class="out" href={project.code} aria-label={`View ${project.name} source code`}>Source code</a>}
           </div>
-        </div>
-      </details>
+        </details>
+        <a class="out action" href={project.href} aria-label={`${project.name} ${project.action}`}>{project.action}</a>
+      </article>
     ))}
   </section>
 
   <footer>
-    <a href={`mailto:${email}`}>{email}</a>
+    <div class="email">
+      <a href={`mailto:${email}`}>{email}</a>
+      <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" hidden>
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/>
+        </svg>
+      </button>
+      <span role="status"></span>
+    </div>
     <span>© {new Date().getFullYear()} Prathmesh Bhardwaj</span>
   </footer>
 </Layout>
+
+<script>
+  const clock = document.querySelector('time')!;
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit',
+  });
+  function updateClock() {
+    const local = formatter.format(new Date());
+    if (clock.dateTime === local) return;
+    clock.textContent = local + ' IST';
+    clock.dateTime = local;
+    const hour = Number(local.slice(0, 2));
+    clock.parentElement?.classList.toggle('night', hour < 6 || hour >= 18);
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const status = document.querySelector<HTMLElement>('[role="status"]')!;
+  let timeout: number;
+  if (navigator.clipboard) copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    const address = document.querySelector('.email a')!.textContent!;
+    try {
+      await navigator.clipboard.writeText(address);
+      status.textContent = 'Copied!';
+    } catch {
+      status.textContent = 'Select the address to copy';
+    }
+    clearTimeout(timeout);
+    timeout = window.setTimeout(() => status.textContent = '', 2200);
+  });
+</script>

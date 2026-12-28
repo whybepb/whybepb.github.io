@@ -1,32 +1,36 @@
 # whybepb.site
 
-Personal site of Prathmesh Bhardwaj. One page, no JavaScript shipped.
-
-Built with [Astro](https://astro.build) and Tailwind CSS v4. Deployed to GitHub Pages by
-`.github/workflows/deploy.yml` on every push to `main`.
+Personal site of Prathmesh Bhardwaj. Built with [Astro](https://astro.build) and
+Tailwind CSS v4. GitHub Pages deploys from `main` via `.github/workflows/deploy.yml`.
 
 ## Develop
 
 ```sh
-npm install
+npm ci
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
 ```
 
+## Design
+
+Pb is my initials and the symbol for lead, element 82. The orange stamp, warm
+paper and ink palette carry through to the pixel art. Astro self-hosts Geist at
+build time. The theme follows the system color scheme.
+
+The project links and native disclosures work without JavaScript. Small scripts
+add the Bangalore clock, copy button and interactive screen. Select the computer
+to change its display or focus a project to preview it. Motion is optional.
+
 ## Layout
 
 ```
-src/pages/index.astro              the page (projects list lives at the top)
+src/pages/index.astro              introduction, projects and benchmark data
 src/pages/404.astro                not-found page
-src/components/ElementTile.astro   the Pb periodic-table cell
-src/layouts/Layout.astro           <head>, meta tags, structured data
-src/data/links.ts                  email and profile links (header, structured data)
-src/styles/global.css              colour tokens (light + dark), single-column layout
-public/                            favicon, og.png, robots.txt
+src/components/ElementTile.astro   Pb periodic-table cell
+src/components/Desk.astro          inline SVG computer and display controls
+src/components/ProjectIcon.astro   pixel icons keyed by project ID
+src/layouts/Layout.astro           metadata, structured data and font
+src/data/links.ts                  email and profile links
+src/styles/global.css              colour tokens, typography and layout
+public/                            favicon, sharing preview and robots.txt
 ```
-
-## Design
-
-Colours come from lead pigments: lead-white paper `#FBFAF8`, lead-grey ink `#1F2328`,
-red-lead accent `#D9481F`. One typeface, IBM Plex Sans, self-hosted at build time by
-Astro's font API. The Pb tile is element 82, lead: my initials and the handle `whybepb`.

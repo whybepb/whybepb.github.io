@@ -11,9 +11,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'IBM Plex Sans',
-      cssVariable: '--font-plex',
-      weights: [400, 500, 600],
+      name: 'Geist',
+      cssVariable: '--font-geist',
+      weights: [400, 500, 600, 700],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
     },
