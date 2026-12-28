@@ -21,7 +21,7 @@ src/pages/404.astro                not-found page
 src/components/ElementTile.astro   the Pb periodic-table cell
 src/layouts/Layout.astro           <head>, meta tags, structured data
 src/data/links.ts                  email and profile links (header, structured data)
-src/styles/global.css              colour tokens (light + dark), two-column grid
+src/styles/global.css              colour tokens (light + dark), single-column layout
 public/                            favicon, og.png, robots.txt
 ```
 

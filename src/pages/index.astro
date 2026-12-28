@@ -6,6 +6,8 @@ import { email, links } from '../data/links';
 const projects = [
   {
     name: 'VoiceFlow',
+    summary: 'AI voice agents for outbound calls',
+    icon: 'M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 10v4',
     links: [
       { label: 'Code', href: 'https://github.com/whybepb/voice-flow' },
       { label: 'Live demo', href: 'https://voice-flow-iota.vercel.app' },
@@ -16,6 +18,8 @@ const projects = [
   },
   {
     name: 'LLM CostGuard',
+    summary: 'A gateway for reducing LLM API costs',
+    icon: 'M12 2 21 6v5q0 7-9 11-9-4-9-11V6Z M8 12l3 3 5-6',
     note: 'Team project',
     links: [{ label: 'Code', href: 'https://github.com/whybepb/llm-costguard' }],
     description:
@@ -24,6 +28,8 @@ const projects = [
   },
   {
     name: 'FanDial',
+    summary: 'Fan speed control for macOS',
+    icon: 'M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M10 11C4 1 17 0 15 5L13 10 M13 10C23 4 24 17 19 15L14 13 M14 13C20 23 7 24 9 19L11 14 M11 14C1 20 0 7 5 9L10 11',
     links: [{ label: 'Code', href: 'https://github.com/whybepb/fan-dial' }],
     description:
       'macOS menu-bar app that sets fan speed with a rotary dial. It talks to the SMC through IOKit and works around the thermal-manager lock that M3 and M4 Macs put on fan writes.',
@@ -33,65 +39,57 @@ const projects = [
 ---
 
 <Layout title="Prathmesh Bhardwaj — Backend Engineer">
-  <div class="space-y-16 sm:space-y-20">
-    <header class="row items-start">
-      <ElementTile />
-      <div>
-        <h1 class="text-[2rem] font-semibold leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem]">
-          Prathmesh Bhardwaj
-        </h1>
-        <p class="mt-4 max-w-[34rem] text-[1.125rem] leading-[1.7] text-[var(--muted)]">
-          Backend engineer in Bangalore, India. I build APIs, realtime systems, and the plumbing behind AI products, and I like software that stays simple.
-        </p>
-        <nav class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem]" aria-label="Contact">
-          {links.map((link) => <a href={link.href}>{link.label}</a>)}
-          <a href={`mailto:${email}`}>{email}</a>
-        </nav>
-      </div>
-    </header>
+  <header class="flex items-center justify-between">
+    <ElementTile size="sm" />
+    <nav aria-label="Contact">
+      {links.map(link => <a href={link.href}>{link.label}</a>)}
+      <a href={`mailto:${email}`}>Email</a>
+    </nav>
+  </header>
 
-    <section class="row sm:items-baseline" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-label">Work</h2>
-      <p>
-        I'm a software engineer at <a href="https://rocketium.ai">Rocketium</a>, the AI creative-automation platform that enterprise marketing teams use to produce campaign-ready images and videos at scale. I work on the backend: the services and APIs behind the platform, and keeping them fast, reliable, and secure.
-      </p>
-    </section>
+  <section class="intro">
+    <h1>Prathmesh Bhardwaj<span>.</span></h1>
+    <p>
+      I’m a backend engineer at <a href="https://rocketium.ai">Rocketium</a> in Bangalore, India.
+      I build APIs and real-time systems for AI products.
+    </p>
+  </section>
 
-    <section class="row sm:items-baseline" aria-labelledby="projects-heading">
-      <h2 id="projects-heading" class="section-label">Projects</h2>
-      <div>
-        {
-          projects.map((project, index) => (
-            <article class:list={[index === 0 ? 'pb-8' : 'border-t border-[var(--rule)] py-8']}>
-              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                <h3 class="font-semibold">
-                  {project.name}
-                  {project.note && (
-                    <span class="ml-2 text-[0.875rem] font-normal text-[var(--muted)]">{project.note}</span>
-                  )}
-                </h3>
-                <p class="flex gap-5 text-[0.875rem]">
-                  {project.links.map((link) => (
-                    <a href={link.href} aria-label={`${project.name}: ${link.label}`}>
-                      {link.label}
-                    </a>
-                  ))}
-                </p>
-              </div>
-              <p class="mt-2">{project.description}</p>
-              <p class="mt-3 text-[0.875rem] text-[var(--muted)]">{project.stack}</p>
-            </article>
-          ))
-        }
-        <p class="border-t border-[var(--rule)] pt-6 text-[0.9375rem]">
-          <a href="https://github.com/whybepb">More projects on GitHub</a>
-        </p>
-      </div>
-    </section>
+  <section aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Selected projects</h2>
+      <a href="https://github.com/whybepb?tab=repositories">All projects</a>
+    </div>
+    {projects.map(project => (
+      <details>
+        <summary>
+          <span class="icon">
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d={project.icon} />
+            </svg>
+          </span>
+          <span>
+            <strong>{project.name}</strong>
+            <span class="description">{project.summary}</span>
+          </span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="info">
+          <p>{project.note && <strong>{project.note}. </strong>}{project.description}</p>
+          <p class="stack">{project.stack}</p>
+          <div class="flex gap-6">
+            {project.links.map(link => (
+              <a href={link.href} aria-label={`${project.name}: ${link.label}`}>{link.label}</a>
+            ))}
+          </div>
+        </div>
+      </details>
+    ))}
+  </section>
 
-    <footer class="flex flex-col gap-2 border-t border-[var(--rule)] pt-6 text-[0.875rem] text-[var(--muted)] sm:flex-row sm:justify-between">
-      <p>Pb is my initials, and element 82: lead. That's the whole story.</p>
-      <p>© {new Date().getFullYear()} Prathmesh Bhardwaj</p>
-    </footer>
-  </div>
+  <footer>
+    <a href={`mailto:${email}`}>{email}</a>
+    <span>© {new Date().getFullYear()} Prathmesh Bhardwaj</span>
+  </footer>
 </Layout>
